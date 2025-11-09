@@ -60,6 +60,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get a post for editing (user must own it)
+  app.get('/api/posts/:id/edit', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const post = await storage.getPost(req.params.id);
+      
+      if (!post) {
+        return res.status(404).json({ message: "Post not found" });
+      }
+      
+      if (post.authorId !== userId) {
+        return res.status(403).json({ message: "Forbidden: You can only edit your own posts" });
+      }
+      
+      res.json(post);
+    } catch (error) {
+      console.error("Error fetching post for edit:", error);
+      res.status(500).json({ message: "Failed to fetch post" });
+    }
+  });
+
   // Create a new post
   app.post('/api/posts', isAuthenticated, async (req: any, res) => {
     try {
