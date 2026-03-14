@@ -45,7 +45,7 @@ export default function Landing() {
             
             <Button 
               size="lg" 
-              className="bg-white text-foreground hover:bg-white/90 text-lg px-8 py-6 h-auto"
+              className="bg-white text-black dark:text-black hover:bg-white/90 text-lg px-8 py-6 h-auto"
               onClick={handleLogin}
               data-testid="button-hero-get-started"
             >
